@@ -2,7 +2,19 @@
 
 Bug report for Gorilla3D's author (Gorilla3D 1.5.4, Linux64, OpenGL).
 
-**Status (2026-11-04):** the crash site is identified from the crash
+**Status (2026-11-23): maybe fixed in Gorilla3D 1.5.5.4026**, just
+released. Its changelist
+(docs.gorilla3d.de, v1.5 Getting Started / Changelist, "Changelist
+v1.5.5.4026") names no GLX / `InitGLX` / OpenGL start-up change; its only
+Linux item is "shaderc library loading issues fixed (Vulkan)" - and
+shaderc was ruled out here (the same crash with and without it). This
+report reached the author before 1.5.5 was released, so a fix may be in
+without its own changelist line - only a run tells. **Not yet confirmed** with our program:
+VirtualGamepad still has to be rebuilt with 1.5.5 and started from Steam
+inside Steam Linux Runtime 3.0 (see "To confirm" at the end). The report
+below is kept as it was until then.
+
+**Earlier status (2026-11-04):** the crash site is identified from the crash
 address: `Gorilla.Linux.Glx.InitGLX`. **What inside `InitGLX` fails is not
 known yet.** We do not have the reason from the exception message, because
 Delphi loses it at that point (see "Why there is no message"). Gorilla3D's
@@ -142,12 +154,19 @@ before the crash, so ICU is not involved here.
 4. `Gorilla.Vulkan.Shaderc`: load shaderc only when the Vulkan backend is
    used (it is loaded at start-up in an OpenGL program today).
 
-## Still to check (on our side)
+## To confirm (Gorilla3D 1.5.5)
 
-- Which GL / GLX / X11 library names `InitGLX` opens, and what it raises on
-  (from `Gorilla.Linux.Glx.pas`).
-- The `find library=` lines for `libGL`, `libGLX` and `libX11` in the loader
-  trace, to see whether a library was looked for and not found.
-- The reproduction in step 2 without Steam.
+1. Install Gorilla3D 1.5.5 and rebuild VirtualGamepad for Linux64
+   (Release).
+2. Start it from Steam, with Steam Linux Runtime 3.0 chosen for the game.
+   Fixed: the form appears and Gorilla3D's log shows the OpenGL context
+   (`OpenGL-Version: ...`) as in "Outside the runtime: works".
+3. If it still dies, the earlier open checks apply again: the library names
+   `InitGLX` opens and what it raises on (`Gorilla.Linux.Glx.pas`), the
+   `find library=` lines for `libGL`, `libGLX` and `libX11` in the loader
+   trace, and the reproduction in step 2 without Steam.
+4. Later: the same build on SteamOS (Steam Deck, ROG Ally), where Steam
+   always uses the runtime.
 
-This report will be updated with the answers.
+When it is confirmed, this report is closed: the status line above says
+so, and the README / docs index entries are updated.

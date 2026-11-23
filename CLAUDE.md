@@ -3666,7 +3666,57 @@ LINUX64 COMPLETE (both demos: run, info, stop/restart, close, Steam exit).
   their clicks win over hkOutside). README. NO PACKAGE REBUILD. NOT YET
   COMPILED.
 
-## Handover (2026-11-17, sixteenth session) - READ THIS FIRST
+## Handover (2026-11-23, seventeenth session) - READ THIS FIRST
+OWNER 06:03: the Gorilla InitGLX issue (native Linux64 VirtualGamepad dies
+in Gorilla.Linux.Glx.InitGLX, Runtime error 217, inside Steam Linux
+Runtime 3.0) has PROBABLY been fixed in Gorilla3D 1.5.5 ("1.55"), just
+released. CHANGELIST READ (06:08, docs.gorilla3d.de v1.5 Changelist,
+"v1.5.5.4026", previous v1.5.4.4003, no date given): NO GLX / InitGLX /
+OpenGL-start-up item; the only Linux item is "shaderc library loading
+issues fixed (Vulkan)" - shaderc was RULED OUT for our crash, so the fix
+is UNCERTAIN: only a run tells. OWNER (06:10): he got 1.5.5 today and had
+told the author the OpenGL start-up needed attention - "hopefully" fixed
+without its own changelist line. 1.5.5 ALSO ADDS the parallel animator
+(unit Gorilla.Animation.Parallel - the same unit name as our copy in
+demos/VirtualGamepad/src; the class name TGorillaParallelAnimator is not
+on the page). VirtualGamepad.dpr names our copy with an IN clause
+(src\Gorilla.Animation.Parallel.pas), so the project's copy wins; it can
+clash (F2051 / "compiled with a different version") if another 1.5.5 unit
+uses the library's one. With 1.5.5: compare its API with ours, then drop
+our copy (the .dpr line, the .dproj DCCReference, the README note). Other 1.5.5 items that touch the demo: joints no longer in
+the render list, SkipJointsWhenCached, GorillaSyncJointsToCachedFrame
+(default on), glTF default diffuse now WHITE, Vulkan static buffers
+device-local. NOT YET CONFIRMED with our program. Zip Gorilla2 (based on push
+80804ab): docs/gorilla-opengl-bug.md (new status line at the top; "Still
+to check" replaced by "To confirm (Gorilla3D 1.5.5)"), docs/README.md
+(row), CLAUDE.md. Docs only - NO PACKAGE REBUILD.
+NEXT for this item: owner rebuilds VirtualGamepad Linux64 with 1.5.5 and
+starts it from Steam (Runtime 3.0); confirmed -> close the report (status
+line, docs/README.md row) and move the "1.5.4" mentions to 1.5.5 (README,
+demos/VirtualGamepad/README.md, VirtualGamepad.dpr, uMain.pas,
+docs/GameEngineIntegration.md). Also check then whether 1.5.5 carries
+TGorillaParallelAnimator (demos/VirtualGamepad/src/
+Gorilla.Animation.Parallel.pas is kept "until a Gorilla3D release carries
+it", README). The Windows / Proton builds and their 1.5.4 findings are not
+affected.
+OWNER 06:06: now has a STEAM DECK as well as the ROG Ally - Steam hardware
+can be explored further. Deck test list (proposed, none run yet):
+IsRunningOnSteamHardware (expect k_ESteamHardwareTypeSteamDeck - the SDK
+1.65 call has never been seen to answer on real hardware) and what the
+Ally answers; Game Mode: BigPictureWindow / InBigPicture / DisplaySize
+(1280 x 800); Steam Input on the Deck (type 14 SteamDeckController):
+gyro, the four back paddles and both trackpads with our layouts (the
+paddles / gyro PARKED on the Ally should simply work here), glyphs;
+VirtualGamepad Motion: SKY_YAW_SIGN (1) / SKY_PITCH_SIGN (-1) on the
+Deck, and the Castle twins (LCL) there; gamepad text input (big-picture
+and floating keyboard); battery (GetCurrentBatteryPower,
+OnLowBatteryPower) and sleep / wake (OnAppResumingFromSuspend); Game
+Recording + Timeline markers; Gorilla3D 1.5.5 Linux64 under Runtime 3.0
+(above); the FMX GTK 3 / ICU launcher fixes (proven on the Ally) on the
+Deck. Logs: the demos' remote log.
+The sixteenth session's open points below still stand.
+
+## Handover (2026-11-17, sixteenth session)
 Zip FullScreen1 (on top of push 7953ab9 = BigPicture1, which WORKS:
 "Big Picture: the main form exists now - TfrmMain maximised", owner
 20:53). Owner: maximised still shows taskbar, caption, menu; see his

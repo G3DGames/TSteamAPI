@@ -14,7 +14,7 @@
 | [fmx-steamos-icu-bug.md](fmx-steamos-icu-bug.md) | Bug report for Embarcadero: Delphi's runtime picks a half-present ICU in Steam Linux Runtime 3.0 on SteamOS and crashes in System's initialization |
 | [fmx-steamos-freetype-bug-fix.md](fmx-steamos-freetype-bug-fix.md) | Skia text in Steam Linux Runtime 3.0: ship a newer FreeType next to the program and put its folder first on `LD_LIBRARY_PATH` in the launcher (short, with code) |
 | [fmx-steamos-freetype-bug.md](fmx-steamos-freetype-bug.md) | Bug report for Embarcadero: `libsk4d.so` uses the system's FreeType, and Runtime 3.0's 2.10.4 crashes it on the first text Skia draws |
-| [gorilla-opengl-bug.md](gorilla-opengl-bug.md) | Bug report for Gorilla3D's author: a Gorilla3D program dies at start-up (Runtime error 217 in Gorilla.Linux.Glx.InitGLX) inside Steam Linux Runtime 3.0; works outside it |
+| [gorilla-opengl-bug.md](gorilla-opengl-bug.md) | Bug report for Gorilla3D's author: a Gorilla3D program dies at start-up (Runtime error 217 in Gorilla.Linux.Glx.InitGLX) inside Steam Linux Runtime 3.0; works outside it. Maybe fixed in Gorilla3D 1.5.5 (its changelist only names a Linux shaderc fix) - not yet tested |
 | [fmx-menu-bug-fix.md](fmx-menu-bug-fix.md) | FMX main menu on Linux shows only first letters: replacing it with an FMX menu bar (short, with code) |
 | [fmx-steamos-gtk3-bug-fix.md](fmx-steamos-gtk3-bug-fix.md) | Getting an FMX game to start in Steam's Linux runtime: use Runtime 3.0, and make GTK 3 globally visible (short, with code) |
 | [fmx-steamos-gtk3-bug.md](fmx-steamos-gtk3-bug.md) | Bug report for Embarcadero: FMX on Linux crashes inside Steam Linux Runtime 3.0 when a TListBox is created (GTK functions looked up in the global scope); FMX cannot run in Runtime 4.0 (no GTK 3) |
